@@ -2,7 +2,7 @@
 
 Scope: localization only. Do not modify UI layout, API, OAuth, providers, AI logic or existing translations. Preserve the upstream first-launch and follow-system behavior: `SettingsProvider.appLocaleForMaterialApp == null` for system mode. Vietnamese should resolve only when the system/per-app language is Vietnamese or the user explicitly selects it.
 
-This draft is intentionally outside `lib/l10n`; it cannot change the shipped locale list or fallbacks while incomplete. It contains 3817 / 6047 initial Vietnamese draft entries (some technical labels intentionally unchanged; not a final linguistic or device QA sign-off). Source English ARB blob: `904cb5af546273ab4b347abf02c80081bd8606ed`.
+This draft is intentionally outside `lib/l10n`; it cannot change the shipped locale list or fallbacks while incomplete. It contains 4117 / 6047 initial Vietnamese draft entries (some technical labels intentionally unchanged; not a final linguistic or device QA sign-off). Source English ARB blob: `904cb5af546273ab4b347abf02c80081bd8606ed`.
 
 Continue translating missing messages using the English ARB and screen context. Keep identifiers, technical protocol names, URLs, punctuation required by code, ICU placeholders, selector values, plural syntax and literal Markdown intact. Use short, natural Vietnamese. Verify all high-risk confirmation prompts, auth flows and error messages in context. Do not automatically replace identical strings where the intended meaning differs; review the initial common-label translations in context.
 
