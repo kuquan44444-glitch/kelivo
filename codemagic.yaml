@@ -1,0 +1,72 @@
+# Codemagic workflow: build an unsigned Kelivo iOS IPA for ESign.
+#
+# Manual builds only (no automatic trigger): in Codemagic choose this
+# repository, branch "upgrade/vietnamese-localization", workflow
+# "Kelivo - iOS IPA unsigned (ESign)", then download the .ipa artifact
+# and sign it with ESign/AltStore before installing. An unsigned IPA
+# cannot install as-is, and no Apple Developer account is needed here.
+#
+# Mirrors the iOS job in .github/workflows/build-stable-47.yml:
+# Flutter 3.47.6 stable, Swift Package Manager off, iSH sandbox
+# artifacts prepared first, then `flutter build ios --no-codesign`.
+
+workflows:
+  kelivo-ios-ipa-unsigned:
+    name: Kelivo - iOS IPA unsigned (ESign)
+    instance_type: mac_mini_m2
+    max_build_duration: 120
+    environment:
+      flutter: 3.47.6
+      xcode: latest
+      cocoapods: default
+    cache:
+      cache_paths:
+        - $HOME/.pub-cache
+        - ios/Pods
+        - ios/sandbox/build
+        - ios/sandbox/resources/alpine-rootfs.zip
+        - ios/sandbox/resources/libvdso.so.elf
+    scripts:
+      - name: Show toolchain and fetch packages
+        script: |
+          set -e
+          flutter --version
+          xcodebuild -version
+          flutter config --no-enable-swift-package-manager
+          flutter pub get
+      - name: Install iSH sandbox build tools
+        script: |
+          set -e
+          for pkg in meson ninja llvm lld libarchive; do
+            brew list "$pkg" >/dev/null 2>&1 || brew install "$pkg"
+          done
+      - name: Prepare iSH sandbox artifacts
+        script: |
+          set -e
+          chmod +x ios/sandbox/ensure_artifacts.sh
+          ios/sandbox/ensure_artifacts.sh
+      - name: Build iOS release (no codesign)
+        script: |
+          set -e
+          flutter build ios --release --no-codesign
+      - name: Package unsigned IPA
+        script: |
+          set -e
+          APP="build/ios/iphoneos/Runner.app"
+          test -d "$APP" || { echo "Missing $APP"; ls build/ios/iphoneos || true; exit 1; }
+          VERSION="$(grep '^version:' pubspec.yaml | sed 's/version: //' | tr -d ' ')"
+          SHORT_SHA="$(git rev-parse --short HEAD)"
+          IPA="Kelivo_ios_${VERSION}_${SHORT_SHA}.ipa"
+          rm -rf build/Payload "build/$IPA"
+          mkdir -p build/Payload
+          cp -R "$APP" build/Payload/
+          (cd build && zip -qry "$IPA" Payload)
+          rm -rf build/Payload
+          echo "IPA: build/$IPA"
+          ls -lh "build/$IPA"
+          echo "App extensions inside Runner.app:"
+          ls "$APP/PlugIns" 2>/dev/null || echo "(none)"
+          unzip -l "build/$IPA" | head -20
+    artifacts:
+      - build/*.ipa
+      - /tmp/xcodebuild_logs/*.log
