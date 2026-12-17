@@ -10,6 +10,7 @@
 		<string>ru</string>
 		<string>ko</string>
 		<string>tr</string>
+		<string>vi</string>
 	</array>
 	<key>NSAppTransportSecurity</key>
 	<dict>

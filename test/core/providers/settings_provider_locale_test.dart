@@ -23,6 +23,7 @@ void main() {
     AppLanguage.russian,
     AppLanguage.korean,
     AppLanguage.turkish,
+    AppLanguage.vietnamese,
   ]) {
     test('${language.tag} survives a settings reload', () async {
       final harness = await createBusinessTestHarness();
@@ -42,6 +43,23 @@ void main() {
       expect(harness.preferences.get('app_locale_v1'), 'system');
     });
   }
+
+  test('resolves Vietnamese without affecting other locale fallbacks', () {
+    expect(AppLanguage.fromLocale(const Locale('vi')), AppLanguage.vietnamese);
+    expect(
+      AppLanguage.fromLocale(const Locale('vi', 'VN')),
+      AppLanguage.vietnamese,
+    );
+    expect(AppLanguage.fromTag('vi_VN'), AppLanguage.vietnamese);
+    expect(
+      AppLanguage.fromLocale(const Locale('en', 'US')),
+      AppLanguage.english,
+    );
+    expect(
+      AppLanguage.fromLocale(const Locale('fr', 'FR')),
+      AppLanguage.english,
+    );
+  });
 
   test('resolves Chinese script and regional variants', () {
     expect(

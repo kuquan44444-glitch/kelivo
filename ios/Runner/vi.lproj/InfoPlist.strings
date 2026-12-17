@@ -1,0 +1,14 @@
+"NSHealthShareUsageDescription" = "Kelivo cần đọc dữ liệu sức khỏe bạn chọn để tạo bản tóm tắt hoạt động. Bản tóm tắt có thể được gửi đến nhà cung cấp AI bạn chọn để tạo câu trả lời.";
+"NSHealthUpdateUsageDescription" = "Kelivo không ghi dữ liệu sức khỏe. Mô tả này được HealthKit yêu cầu.";
+"NSLocationWhenInUseUsageDescription" = "Kelivo dùng vị trí cho các công cụ vị trí và thời tiết mà bạn yêu cầu (tọa độ của công cụ có thể được gửi đến nhà cung cấp AI bạn chọn), hoặc dùng vị trí gần đúng để hỗ trợ tác vụ nền hiện tại khi bạn bật tùy chọn đó. Tọa độ dùng để duy trì tác vụ không được lưu hoặc truyền đi.";
+"NSLocationAlwaysAndWhenInUseUsageDescription" = "Khi bạn bật thực thi có hỗ trợ vị trí, Kelivo chỉ dùng vị trí gần đúng trong các tác vụ nền hiện tại. Các tọa độ này không được lưu hoặc truyền đi.";
+"NSRemindersFullAccessUsageDescription" = "Kelivo cần quyền truy cập lời nhắc để tra cứu, tạo và hoàn thành lời nhắc sau khi bạn xác nhận. Nội dung lời nhắc có thể được gửi đến nhà cung cấp AI bạn chọn để tạo câu trả lời.";
+"NSRemindersUsageDescription" = "Kelivo cần quyền truy cập lời nhắc để tra cứu, tạo và hoàn thành lời nhắc sau khi bạn xác nhận. Nội dung lời nhắc có thể được gửi đến nhà cung cấp AI bạn chọn để tạo câu trả lời.";
+"NSCalendarsFullAccessUsageDescription" = "Kelivo cần quyền truy cập lịch để trợ lý AI có thể tra cứu và tạo sự kiện khi bạn bật công cụ lịch. Nội dung sự kiện có thể được gửi đến nhà cung cấp AI bạn chọn để tạo câu trả lời.";
+"NSCalendarsUsageDescription" = "Kelivo cần quyền truy cập lịch để trợ lý AI có thể tra cứu và tạo sự kiện khi bạn bật công cụ lịch. Nội dung sự kiện có thể được gửi đến nhà cung cấp AI bạn chọn để tạo câu trả lời.";
+"NSCameraUsageDescription" = "Kelivo dùng camera để chụp ảnh mà bạn có thể chia sẻ với trợ lý AI để phân tích. Bạn có quyền chọn có tải ảnh lên hay không.";
+"NSMicrophoneUsageDescription" = "Kelivo dùng micrô để ghi âm nội dung bạn chủ động gửi để chuyển thành văn bản; Kelivo không thu thập thông tin này.";
+"NSSpeechRecognitionUsageDescription" = "Kelivo dùng tính năng nhận dạng giọng nói của hệ thống để chuyển âm thanh bạn chủ động ghi thành văn bản. Dữ liệu do hệ thống xử lý; Kelivo không thu thập thông tin này.";
+"NSPhotoLibraryAddUsageDescription" = "Cho phép lưu ảnh vào thư viện ảnh của bạn. Dữ liệu sẽ được lưu cục bộ.";
+"NSPhotoLibraryUsageDescription" = "Cho phép truy cập ảnh để chọn ảnh đại diện.";
+"Safe Launch" = "Khởi động an toàn";

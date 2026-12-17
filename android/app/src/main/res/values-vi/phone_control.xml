@@ -1,0 +1,5 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="phone_control_service_label">Điều khiển điện thoại Kelivo</string>
+    <string name="phone_control_service_description">Cho phép các trợ lý bạn bật đọc màn hình hiện tại và thực hiện thao tác chạm, nhập văn bản, cuộn và điều hướng cho các tác vụ điều khiển điện thoại của bạn. Nội dung màn hình được gửi đến nhà cung cấp mô hình đã cấu hình cho cuộc trò chuyện. Bạn có thể tắt dịch vụ này bất cứ lúc nào trong cài đặt Trợ năng.</string>
+</resources>

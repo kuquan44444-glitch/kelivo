@@ -26,9 +26,10 @@ ROOT = Path(__file__).resolve().parents[2]
 ARB = ROOT / 'lib/l10n'
 STATE = Path(__file__).resolve().parent / 'state'
 LANGUAGES = {'ru': 'Russian', 'ko': 'Korean', 'tr': 'Turkish',
-             'zh_Hant': 'Traditional Chinese'}
+             'vi': 'Vietnamese', 'zh_Hant': 'Traditional Chinese'}
 PROMPT_VERSION = 1
 GLOSSARY = {
+    'vi': 'assistant=trợ lý; provider=nhà cung cấp; model=mô hình; conversation=cuộc trò chuyện; workspace=không gian làm việc; backup=sao lưu; tool=công cụ; context window=cửa sổ ngữ cảnh; reasoning=suy luận; token=token. Keep brand names and protocol identifiers.',
     'ru': 'assistant=ассистент; provider=провайдер; model=модель; conversation=чат; '
           'workspace=рабочая область; backup=резервная копия; tool=инструмент; '
           'context window=контекстное окно; reasoning=рассуждение; token=токен',
@@ -148,7 +149,7 @@ def validate(en, translated, locale=None):
         raise RuntimeError('Flutter message validation failed: ' + result.stderr[-1500:])
     errors = loads(result.stdout)
     for key, value in translated.items():
-        if locale in ('ru', 'ko', 'tr'):
+        if locale in ('ru', 'ko', 'tr', 'vi'):
             unexpected = set(re.findall(r'[\u3400-\u9fff]', value)) - set(
                 re.findall(r'[\u3400-\u9fff]', en[key]))
             if unexpected:

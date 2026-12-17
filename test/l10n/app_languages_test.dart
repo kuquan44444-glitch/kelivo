@@ -43,6 +43,7 @@ void main() {
           AppLanguage.russian,
           AppLanguage.korean,
           AppLanguage.turkish,
+          AppLanguage.vietnamese,
         ]) {
           final current = await AppLocalizations.delegate.load(
             settings.appLocale,
@@ -74,11 +75,14 @@ void main() {
     );
   }
 
-  testWidgets('follow system resolves the three new locales', (tester) async {
+  testWidgets('follow system resolves additional supported locales', (
+    tester,
+  ) async {
     for (final language in [
       AppLanguage.russian,
       AppLanguage.korean,
       AppLanguage.turkish,
+      AppLanguage.vietnamese,
     ]) {
       tester.platformDispatcher.localesTestValue = [language.locale];
       addTearDown(tester.platformDispatcher.clearLocalesTestValue);
@@ -99,6 +103,39 @@ void main() {
       await tester.pumpAndSettle();
       expect(resolved.languageCode, language.locale.languageCode);
     }
+  });
+
+  test(
+    'Vietnamese localization preserves quantities and placeholders',
+    () async {
+      final l10n = await AppLocalizations.delegate.load(const Locale('vi'));
+      expect(l10n.settingsPageTitle, 'Cài đặt');
+      for (final n in [0, 1, 2, 5, 21, 101]) {
+        expect(l10n.settingsSearchResultCount(n), contains('$n'));
+        expect(l10n.browserTabsCount(n), contains('$n'));
+      }
+    },
+  );
+
+  testWidgets('Vietnamese system language without country code', (
+    tester,
+  ) async {
+    tester.platformDispatcher.localesTestValue = [const Locale('vi')];
+    addTearDown(tester.platformDispatcher.clearLocalesTestValue);
+    await tester.pumpWidget(
+      MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: Builder(
+          builder: (context) {
+            expect(Localizations.localeOf(context).languageCode, 'vi');
+            return Text(AppLocalizations.of(context)!.settingsPageTitle);
+          },
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Cài đặt'), findsOneWidget);
   });
 
   test(

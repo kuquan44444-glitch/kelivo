@@ -1,0 +1,9 @@
+"saved" = "Đã lưu vào Kelivo";
+"savedMessage" = "Mở Kelivo để xem lại và gửi bản nháp này.";
+"partialMessage" = "Không thể lưu một số tệp. Mở Kelivo để xem nội dung đã nhận.";
+"done" = "Xong";
+"failed" = "Không thể lưu";
+"failedMessage" = "Kiểm tra tệp còn khả dụng và có đủ dung lượng lưu trữ, sau đó thử lại. Hỗ trợ tối đa 32 tệp.";
+"importing" = "Đang nhập";
+"cancel" = "Hủy";
+"opening" = "Đang mở Kelivo…";
